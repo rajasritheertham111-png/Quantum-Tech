@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Technology Explorer</title>
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Mono&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <nav class="navbar">
+        <div class="nav-brand">Q-Tech</div>
+        <ul class="nav-links">
+            <li><a href="#basics">Basics</a></li>
+            <li><a href="#gates">Gates</a></li>
+            <li><a href="#applications">Applications</a></li>
+            <li><a href="#navigation">Navigation</a></li>
+            <li><a href="#interactive">Interactive</a></li>
+            <li><a href="#programming">Programming</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="container hero-content">
+            <h1 class="hero-title">Unlocking the <span class="gradient-text">Quantum</span> Realm</h1>
+            <p class="hero-subtitle">Explore the fundamental principles, real-world applications, and the future of
+                computation, sensing, and navigation.</p>
+            <a href="#basics" class="btn primary-btn">Start Exploring</a>
+        </div>
+        <div class="hero-image-container">
+            <img src="./hero.png" alt="Quantum Computer Core" class="hero-img">
+        </div>
+    </header>
+
+    <section id="basics" class="section">
+        <div class="container">
+            <h2 class="section-title">Quantum <span class="gradient-text">Basics</span></h2>
+            <div class="grid cards-grid">
+                <div class="card reveal">
+                    <h3>1. Quantum Bits (Qubits)</h3>
+                    <p>In classical computers, information is stored in bits (0 or 1). Quantum computers use qubits.</p>
+                    <p>Unlike classical bits, a qubit can represent a state of 0, 1, or both simultaneously due to a
+                        property called superposition. This allows quantum computers to process many possibilities
+                        simultaneously.</p>
+                    <p style="margin-top: 1rem;"><strong>Example Technologies:</strong> Superconducting circuits,
+                        Trapped ions, Photons.</p>
+                    <p><strong>Pioneering Companies:</strong> IBM, Google, and IonQ.</p>
+                </div>
+                <div class="card reveal">
+                    <h3>2. Superposition</h3>
+                    <p>A key concept where a particle can exist in multiple states simultaneously until it is measured.
+                    </p>
+                    <p><strong>Example:</strong> A qubit representing 0 and 1 at the same time. This parallel processing
+                        capability is one reason quantum computers can be much more powerful for certain complex
+                        problems.</p>
+                </div>
+                <div class="card reveal">
+                    <h3>3. Entanglement</h3>
+                    <p>An important principle where two particles become linked together. Changing the state of one
+                        instantly affects the other, even at large distances.</p>
+                    <p><strong>Applications:</strong> Quantum communication, Quantum cryptography, Quantum computing.
+                    </p>
+                </div>
+                <div class="card reveal">
+                    <h3>4. Quantum Interference</h3>
+                    <p>Quantum states interact like waves. Useful results are strengthened (constructive), while wrong
+                        answers cancel out (destructive).</p>
+                    <p>This critical property helps quantum algorithms find correct solutions much faster than classical
+                        brute-force methods.</p>
+                </div>
+                <div class="card reveal" style="grid-column: 1 / -1;">
+                    <h3>5. Quantum Algorithms</h3>
+                    <p>Specialized logic sequences designed to leverage superposition and interference on quantum
+                        computers.</p>
+                    <p><strong>Examples:</strong><br>
+                        • <strong>Shor's Algorithm:</strong> Capable of factoring exceptionally large numbers
+                        quickly.<br>
+                        • <strong>Grover's Algorithm:</strong> Significantly speeds up unstructured database search.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gates" class="section bg-darker">
+        <div class="container">
+            <h2 class="section-title">Quantum <span class="gradient-text">Gates</span></h2>
+            <p class="section-desc">Just as classical computers use logic gates (AND, OR, NOT), quantum computers use
+                quantum gates to manipulate qubits.</p>
+            <div class="grid layout-3">
+                <div class="feature-card reveal">
+                    <div class="gate-symbol">X</div>
+                    <h3>Pauli-X Gate</h3>
+                    <button class="gate-toggle-btn" onclick="toggleGate('gate-x', this)">Open Gate Operations</button>
+                    <div class="gate-details" id="gate-x">
+                        <p>The quantum equivalent of a classical NOT gate. It flips the state of a qubit from |0⟩ to
+                            |1⟩, or |1⟩ to |0⟩.</p>
+                    </div>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="gate-symbol">H</div>
+                    <h3>Hadamard Gate</h3>
+                    <button class="gate-toggle-btn" onclick="toggleGate('gate-h', this)">Open Gate Operations</button>
+                    <div class="gate-details" id="gate-h">
+                        <p>A fundamental gate that puts a qubit into a perfect state of superposition, where it has an
+                            equal probability of being measured as 0 or 1.</p>
+                    </div>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="gate-symbol">CNOT</div>
+                    <h3>Controlled-NOT Gate</h3>
+                    <button class="gate-toggle-btn" onclick="toggleGate('gate-cnot', this)">Open Gate
+                        Operations</button>
+                    <div class="gate-details" id="gate-cnot">
+                        <p>A multi-qubit gate essential for creating entanglement. It applies an X (NOT) gate to a
+                            target qubit only if the control qubit is in state |1⟩.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="applications" class="section">
+        <div class="container">
+            <h2 class="section-title">Key <span class="gradient-text">Applications</span></h2>
+            <p class="section-desc">How quantum mechanics will revolutionize global industries.</p>
+
+            <div class="grid layout-3 mt-2">
+                <div class="pillar-card reveal">
+                    <div class="pillar-header">
+                        <img src="./assets/quantum_computing_app.png" alt="Quantum Computing" class="section-img mb-1"
+                            style="border-radius: 8px;">
+                        <h3>1. Quantum Computing</h3>
+                    </div>
+                    <div class="pillar-body">
+                        <p>Uses Quantum Computing to solve problems that classical computers struggle with.</p>
+                        <br>
+                        <h4>Applications:</h4>
+                        <ul>
+                            <li>Drug discovery and molecular simulation</li>
+                            <li>Climate modeling</li>
+                            <li>Optimization in logistics and traffic</li>
+                            <li>Financial risk analysis</li>
+                            <li>Artificial intelligence improvements</li>
+                        </ul>
+                        <br>
+                        <p><strong>Example companies:</strong> IBM, Google, D-Wave Systems</p>
+                    </div>
+                </div>
+
+                <div class="pillar-card reveal">
+                    <div class="pillar-header">
+                        <img src="./assets/quantum_crypto_app.png" alt="Quantum Cryptography" class="section-img mb-1"
+                            style="border-radius: 8px;">
+                        <h3>2. Quantum Cryptography</h3>
+                    </div>
+                    <div class="pillar-body">
+                        <p>Uses quantum physics to create extremely secure communication. Key concept: Quantum Key
+                            Distribution (QKD).</p>
+                        <br>
+                        <h4>Applications:</h4>
+                        <ul>
+                            <li>Military communications</li>
+                            <li>Government data protection</li>
+                            <li>Secure banking systems</li>
+                            <li>Protection against future quantum hacking</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="pillar-card reveal">
+                    <div class="pillar-header">
+                        <img src="./assets/quantum_sensors_app.png" alt="Quantum Sensors" class="section-img mb-1"
+                            style="border-radius: 8px;">
+                        <h3>3. Quantum Sensors</h3>
+                    </div>
+                    <div class="pillar-body">
+                        <p>Highly sensitive devices using Quantum Sensing to detect the undetectable.</p>
+                        <br>
+                        <h4>Applications:</h4>
+                        <ul>
+                            <li>Detect underground minerals and oil</li>
+                            <li>Earthquake prediction research</li>
+                            <li>Brain imaging (MEG)</li>
+                            <li>Navigation without GPS</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="pillar-card reveal">
+                    <div class="pillar-header">
+                        <img src="./assets/quantum_comm_app.png" alt="Quantum Communication" class="section-img mb-1"
+                            style="border-radius: 8px;">
+                        <h3>4. Quantum Communication</h3>
+                    </div>
+                    <div class="pillar-body">
+                        <p>Uses Quantum Entanglement to transmit information securely across massive distances.</p>
+                        <br>
+                        <h4>Applications:</h4>
+                        <ul>
+                            <li>Ultra-secure internet</li>
+                            <li>Satellite communication networks</li>
+                            <li>Military and intelligence systems</li>
+                        </ul>
+                        <br>
+                        <p><strong>Example project:</strong> Micius satellite</p>
+                    </div>
+                </div>
+
+                <div class="pillar-card reveal">
+                    <div class="pillar-header">
+                        <img src="./assets/quantum_health_app.png" alt="Drug Discovery" class="section-img mb-1"
+                            style="border-radius: 8px;">
+                        <h3>5. Drug Discovery & Healthcare</h3>
+                    </div>
+                    <div class="pillar-body">
+                        <p>Quantum computers simulate detailed molecular behavior to accelerate medical milestones.</p>
+                        <br>
+                        <h4>Applications:</h4>
+                        <ul>
+                            <li>Faster vaccine development</li>
+                            <li>New medicines for diseases</li>
+                            <li>Protein structure analysis</li>
+                        </ul>
+                        <br>
+                        <p><strong>Example:</strong> Research on Alzheimer's disease treatments.</p>
+                    </div>
+                </div>
+
+                <div class="pillar-card reveal">
+                    <div class="pillar-header">
+                        <img src="./assets/quantum_materials_app.png" alt="Materials Science" class="section-img mb-1"
+                            style="border-radius: 8px;">
+                        <h3>6. Materials Science</h3>
+                    </div>
+                    <div class="pillar-body">
+                        <p>Quantum simulations help design entirely new classes of materials. Related concept:
+                            Superconductivity.</p>
+                        <br>
+                        <h4>Applications:</h4>
+                        <ul>
+                            <li>Better solid-state batteries</li>
+                            <li>High-temperature Superconductors</li>
+                            <li>Advanced solar panels</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="navigation" class="section bg-darker">
+        <div class="container">
+            <div class="navigation-content reveal">
+                <h2 class="section-title">Quantum <span class="gradient-text">Navigation</span></h2>
+                <div class="text-content">
+                    <p class="lead-text">A direct application of Quantum Sensing, providing hyper-accurate positioning
+                        without reliance on external signals like GPS.</p>
+                    <div class="image-wrapper mb-2">
+                        <img src="./nav.png" alt="Quantum Navigation Compass" class="section-img">
+                    </div>
+                    <p>Traditional GPS systems are vulnerable to jamming, spoofing, and loss of signal underwater or
+                        underground. Quantum navigation solves this by using quantum sensors—like atom
+                        interferometers—to measure acceleration and rotation with extreme precision.</p>
+
+                    <div class="benefits-grid mt-2">
+                        <div class="benefit-item">
+                            <h4>GPS-Denied Environments</h4>
+                            <p>Operate safely deep underwater, in space, or in areas where GPS signals are jammed.</p>
+                        </div>
+                        <div class="benefit-item">
+                            <h4>Unmatched Precision</h4>
+                            <p>Measures microscopic changes in momentum, resulting in practically zero drift over long
+                                periods.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="interactive" class="section">
+        <div class="container">
+            <h2 class="section-title">Quantum <span class="gradient-text">Interactive</span></h2>
+            <p class="section-desc">Try our Quantum Cryptographic Password Generator based on the theoretical principles
+                of BB84 Quantum Key Distribution.</p>
+
+            <div class="interactive-card reveal">
+                <div class="password-generator-ui">
+                    <div class="generator-header">
+                        <h3><span class="gate-symbol inline">S</span> Quantum-Safe Password Generator</h3>
+                    </div>
+
+                    <div class="password-display-container">
+                        <input type="text" id="quantum-password" class="password-display" readonly
+                            placeholder="Awaiting Qubit Measurement...">
+                        <button id="copy-btn" class="btn secondary-btn" onclick="copyPassword()">Copy</button>
+                    </div>
+
+                    <div class="generator-controls">
+                        <div class="control-group">
+                            <label for="pwd-length">Length: <span id="length-val">16</span></label>
+                            <input type="range" id="pwd-length" min="8" max="32" value="16"
+                                oninput="updateLengthDisplay(this.value)">
+                        </div>
+
+                        <div class="control-group checkboxes">
+                            <label><input type="checkbox" id="inc-uppercase" checked> Uppercase</label>
+                            <label><input type="checkbox" id="inc-numbers" checked> Numbers</label>
+                            <label><input type="checkbox" id="inc-symbols" checked> Symbols</label>
+                        </div>
+
+                        <button class="btn primary-btn full-width" onclick="generateQuantumPassword()">Generate
+                            Password</button>
+                    </div>
+
+                    <div class="how-it-works-note">
+                        <p><strong>Note:</strong> True quantum randomness requires specialized hardware measuring
+                            quantum states (like photon polarization). This tool algorithmically simulates that
+                            unpredictability for educational purposes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Entanglement Simulator -->
+            <div class="interactive-card reveal mt-2">
+                <div class="simulator-ui">
+                    <div class="generator-header">
+                        <h3><span class="gate-symbol inline">E</span> Quantum Entanglement Simulator</h3>
+                        <p class="simulator-subtitle">Experience "Spooky Action at a Distance"</p>
+                    </div>
+
+                    <div class="qubit-container">
+                        <div class="qubit-box" id="qubit-a">
+                            <h4>Qubit A</h4>
+                            <div class="sphere">
+                                <div class="state-indicator" id="state-a">?</div>
+                            </div>
+                            <button class="btn secondary-btn" id="measure-a" onclick="measureQubit('A')"
+                                disabled>Measure A</button>
+                        </div>
+
+                        <div class="entanglement-link" id="entangle-link">
+                            <div class="beam"></div>
+                        </div>
+
+                        <div class="qubit-box" id="qubit-b">
+                            <h4>Qubit B</h4>
+                            <div class="sphere">
+                                <div class="state-indicator" id="state-b">?</div>
+                            </div>
+                            <button class="btn secondary-btn" id="measure-b" onclick="measureQubit('B')"
+                                disabled>Measure B</button>
+                        </div>
+                    </div>
+
+                    <div class="simulator-controls" style="margin-top: 1rem;">
+                        <button class="btn primary-btn full-width" id="entangle-btn" onclick="entangleQubits()">Create
+                            Bell State (Entangle)</button>
+                        <button class="btn secondary-btn full-width mt-1" id="reset-sim-btn" onclick="resetSimulator()"
+                            disabled style="display: none;">Reset Simulator</button>
+                    </div>
+
+                    <div class="how-it-works-note" style="margin-top: 2rem;">
+                        <p id="sim-status"><strong>Status:</strong> Qubits are independent. Click "Entangle" to link
+                            their fates.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Quantum Music Generator -->
+            <div class="interactive-card reveal mt-2">
+                <div class="music-generator-ui">
+                    <div class="generator-header">
+                        <h3><span class="gate-symbol inline">Q</span> Quantum Harmonic Music Generator</h3>
+                        <p class="simulator-subtitle">Algorithmic Compositions via Quantum Probability</p>
+                    </div>
+
+                    <div class="generator-controls mt-2">
+                        <div class="control-group">
+                            <label for="music-root">Root Note:</label>
+                            <select id="music-root" class="styled-select">
+                                <option value="C">C</option>
+                                <option value="C#">C# / Db</option>
+                                <option value="D">D</option>
+                                <option value="D#">D# / Eb</option>
+                                <option value="E">E</option>
+                                <option value="F">F</option>
+                                <option value="F#">F# / Gb</option>
+                                <option value="G">G</option>
+                                <option value="G#">G# / Ab</option>
+                                <option value="A">A</option>
+                                <option value="A#">A# / Bb</option>
+                                <option value="B">B</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="music-scale">Scale / Key:</label>
+                            <select id="music-scale" class="styled-select">
+                                <option value="major">Major (Ionian)</option>
+                                <option value="minor">Natural Minor (Aeolian)</option>
+                                <option value="pentatonic">Minor Pentatonic</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="visualizer-container mt-2">
+                        <div id="chord-display" class="chord-display">Ready to Compose...</div>
+                        <div class="audio-waves" id="audio-waves">
+                            <!-- Bars generated via JS -->
+                        </div>
+                    </div>
+
+                    <div class="music-controls mt-2">
+                        <button class="btn primary-btn" id="generate-music-btn"
+                            onclick="generateAndPlayQuantumMusic()">Generate & Play Progression</button>
+                    </div>
+
+                    <div class="how-it-works-note" style="margin-top: 2rem;">
+                        <p><strong>Note:</strong> We use the Web Audio API to synthesize chords. The specific
+                            progression relies on simulated quantum uncertainty to decide the next harmonic step,
+                            guaranteeing a unique melody every time.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Grover's Algorithm Search Game -->
+        <div class="interactive-card reveal mt-2">
+            <div class="algorithm-demo-ui">
+                <div class="generator-header">
+                    <h3><span class="gate-symbol inline">🔍</span> Grover's Algorithm Search Game</h3>
+                    <p class="simulator-subtitle">Classical $\mathcal{O}(N)$ vs Quantum $\mathcal{O}(\sqrt{N})$</p>
+                </div>
+
+                <p style="margin-top: 1rem; color: #aaa;">Find the hidden target in a database of 64 items. A classical
+                    computer checks one by one. A quantum computer uses amplitude amplification to find it in just a few
+                    steps!</p>
+
+                <div class="grover-controls mt-2">
+                    <button class="btn primary-btn" id="classical-search-btn" onclick="startClassicalSearch()">Classical
+                        Search (Slow)</button>
+                    <button class="btn secondary-btn" id="quantum-search-btn" onclick="startQuantumSearch()">Grover's
+                        Search (Fast)</button>
+                    <button class="btn outline-btn" onclick="resetGroverGame()">Reset Grid</button>
+                </div>
+
+                <div class="metrics-display mt-1">
+                    <span id="search-steps">Steps taken: 0</span> |
+                    <span id="search-status">Status: Waiting...</span>
+                </div>
+
+                <div class="grover-grid mt-2" id="grover-grid">
+                    <!-- Grid items generated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- New Shor's Algorithm Factoring Demo -->
+        <div class="interactive-card reveal mt-2">
+            <div class="algorithm-demo-ui">
+                <div class="generator-header">
+                    <h3><span class="gate-symbol inline">🧮</span> Shor's Algorithm Factoring Demo</h3>
+                    <p class="simulator-subtitle">Breaking RSA Encryption Concepts</p>
+                </div>
+
+                <p style="margin-top: 1rem; color: #aaa;">Shor's algorithm completely breaks modern RSA encryption by
+                    finding the prime factors of a large integer extremely fast. Enter a composit number (e.g. 15, 21,
+                    33, 35) to see the quantum period finding visualization.</p>
+
+                <div class="generator-controls mt-2" style="justify-content: center;">
+                    <div class="control-group" style="width: auto;">
+                        <label for="shor-input">Composite Number (N):</label>
+                        <input type="number" id="shor-input" class="styled-input" value="15" min="4" max="100">
+                    </div>
+                    <div class="control-group" style="justify-content: flex-end;">
+                        <button class="btn primary-btn shor-btn" id="shor-btn" onclick="runShorsAlgorithm()">Factorize
+                            with Shor's</button>
+                    </div>
+                </div>
+
+                <div class="shor-visualizer mt-2" id="shor-visualizer">
+                    <div id="shor-status-text" class="shor-status-text">Ready to run period finding routine...</div>
+                    <div class="shor-graph" id="shor-graph">
+                        <!-- Graph bars via JS -->
+                    </div>
+                    <div class="shor-results mt-1" id="shor-results" style="display: none;">
+                        <p class="result-highlight">Found Period (r) = <span id="shor-r">?</span></p>
+                        <p class="result-highlight">Prime Factors = <span id="shor-factors">?</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        </div>
+    </section>
+
+    <section id="programming" class="section bg-darker">
+        <div class="container">
+            <h2 class="section-title">Quantum <span class="gradient-text">Programming</span></h2>
+            <p class="section-desc">Experience writing quantum circuits using industry-standard Python frameworks.</p>
+
+            <div class="code-showcase reveal">
+                <div class="code-tabs">
+                    <button class="tab-btn active" data-tab="qiskit">IBM Qiskit</button>
+                    <button class="tab-btn" data-tab="cirq">Google Cirq</button>
+                </div>
+
+                <div class="tab-content active" id="qiskit">
+                    <div class="code-desc">
+                        <h4>Creating a Bell State (Entanglement) with Qiskit</h4>
+                        <p>Qiskit is IBM's open-source SDK. This script creates two qubits, brings the first into
+                            superposition (H-gate), and entangles them (CX-gate).</p>
+                    </div>
+                    <pre><code class="language-python">from qiskit import QuantumCircuit, assemble, Aer
+from qiskit.visualization import plot_histogram
+
+# Create a Quantum Circuit with 2 qubits and 2 classical bits
+qc = QuantumCircuit(2, 2)
+
+# Apply Hadamard gate to the first qubit (Superposition)
+qc.h(0)
+
+# Apply CNOT gate, control=0, target=1 (Entanglement)
+qc.cx(0, 1)
+
+# Measure the qubits
+qc.measure([0,1], [0,1])
+
+print(qc.draw())</code></pre>
+                </div>
+
+                <div class="tab-content" id="cirq">
+                    <div class="code-desc">
+                        <h4>Creating a Bell State with Cirq</h4>
+                        <p>Cirq is a Python library from Google for writing, manipulating, and optimizing quantum
+                            circuits.</p>
+                    </div>
+                    <pre><code class="language-python">import cirq
+
+# Define two qubits
+q0 = cirq.GridQubit(0, 0)
+q1 = cirq.GridQubit(0, 1)
+
+# Create a circuit
+circuit = cirq.Circuit(
+    # Put q0 in superposition
+    cirq.H(q0),
+    # Entangle q0 and q1
+    cirq.CNOT(q0, q1),
+    # Measure both qubits
+    cirq.measure(q0, q1, key='result')
+)
+
+print("Circuit:")
+print(circuit)</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <div class="nav-brand">Q-Tech Explorer</div>
+            <p>Designed for the future of computation.</p>
+        </div>
+    </footer>
+
+    <footer
+        style="background-color: #0b0f19; padding: 2rem 0; text-align: center; border-top: 1px solid var(--border-color); margin-top: 4rem;">
+        <div class="container">
+            <p style="color: var(--text-muted); font-family: var(--font-mono); font-size: 0.9rem;">
+                Developed by <span style="color: var(--secondary); font-weight: bold;">Rajasri Theertham</span>
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
